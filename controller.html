@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Remote Camera Control</title>
+</head>
+<body>
+
+<h2>Live Image</h2>
+<img id="feed" width="400"/>
+
+<br><br>
+
+<button onclick="sendCommand('capture')">Capture</button>
+<button onclick="sendCommand('hello')">Say Hello</button>
+
+<br><br>
+
+<input id="textInput" placeholder="Send message"/>
+<button onclick="sendText()">Send</button>
+
+<script>
+const API_URL = "https://your-api-url.com";
+
+function refreshImage() {
+    document.getElementById("feed").src =
+        API_URL + "/image?t=" + new Date().getTime();
+}
+setInterval(refreshImage, 2000);
+
+function sendCommand(cmd) {
+    fetch(API_URL + "/send_command", {
+        method: "POST",
+        headers: {"Content-Type": "application/json"},
+        body: JSON.stringify({command: cmd})
+    });
+}
+
+function sendText() {
+    const text = document.getElementById("textInput").value;
+    sendCommand(text);
+}
+</script>
+
+</body>
+</html>
